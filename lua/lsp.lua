@@ -73,6 +73,7 @@ require("mason-tool-installer").setup({
 		"lua_ls",
 		"ts_ls",
 		"rust_analyzer",
+		"tinymist", -- Typst LSP
 		-- Add any other LSP servers you want Mason to manage
 		-- Formatters
 		"prettier",
