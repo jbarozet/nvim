@@ -2,12 +2,8 @@
 -- COLOR SCHEME
 -- ═══════════════════════════════════════════════════════════
 
--- Previous Catppuccin theme
--- vim.pack.add({ { src = "https://github.com/catppuccin/nvim", name = "catppuccin" } })
--- vim.cmd.colorscheme("catppuccin")
-
-vim.pack.add({ { src = "https://github.com/rebelot/kanagawa.nvim", name = "kanagawa" } })
-vim.cmd.colorscheme("kanagawa-wave")
+vim.pack.add({ { src = "https://github.com/catppuccin/nvim", name = "catppuccin" } })
+vim.cmd.colorscheme("catppuccin-mocha")
 
 -- Custom diagnostic line highlights must be set after the colorscheme
 -- or it will overwrite them.
