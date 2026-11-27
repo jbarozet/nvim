@@ -7,11 +7,7 @@ vim.pack.add({
 })
 
 local function navigate_left_from_explorer()
-	if vim.env.TMUX and vim.env.TMUX_PANE then
-		vim.fn.system({ "tmux", "select-pane", "-t", vim.env.TMUX_PANE, "-L" })
-	else
-		vim.cmd("wincmd h")
-	end
+	vim.cmd.TmuxNavigateLeft()
 end
 
 -- Terminal detection can time out behind tmux, especially with extended keys.
@@ -27,11 +23,7 @@ require("snacks").setup({
 	image = {
 		enabled = true,
 	},
-	explorer = {
-		enabled = true,
-		width = 30, -- width of the explorer window
-		position = "right", -- or "left"
-	},
+	explorer = { enabled = true },
 	indent = { enabled = true },
 	input = { enabled = true },
 	notifier = {
@@ -43,6 +35,7 @@ require("snacks").setup({
 		sources = {
 			files = { hidden = true },
 			explorer = {
+				layout = { layout = { position = "right", width = 30, min_width = 30 } },
 				win = {
 					input = {
 						keys = {
@@ -53,9 +46,8 @@ require("snacks").setup({
 					},
 					list = {
 						keys = {
-							-- In terminals, Ctrl-h is often received as Backspace.
-							-- Snacks Explorer maps <BS> to explorer_up by default, so bypass
-							-- that action and move left, crossing to tmux at Neovim's edge.
+							-- Terminals may send Ctrl-h as Backspace. Keep both keys on
+							-- window/pane navigation instead of Explorer's parent action.
 							["<BS>"] = navigate_left_from_explorer,
 							["<C-h>"] = navigate_left_from_explorer,
 						},

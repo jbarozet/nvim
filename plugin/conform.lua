@@ -10,21 +10,24 @@ vim.pack.add({
 
 require("conform").setup({
 	formatters_by_ft = {
-		javascript  = { "prettier" },
-		typescript  = { "prettier" },
+		javascript = { "prettier" },
+		typescript = { "prettier" },
 		javascriptreact = { "prettier" },
 		typescriptreact = { "prettier" },
-		json        = { "prettier" },
-		jsonc       = { "prettier" },
-		yaml        = { "prettier" },
-		markdown    = { "prettier" },
-		html        = { "prettier" },
-		css         = { "prettier" },
-		lua         = { "stylua" },
-		python      = { "ruff_format" },
+		json = { "prettier" },
+		jsonc = { "prettier" },
+		yaml = { "prettier" },
+		markdown = { "prettier" },
+		html = { "prettier" },
+		css = { "prettier" },
+		lua = { "stylua" },
+		python = { "ruff_format" },
+		typst = { "typstyle" },
 	},
+	default_format_opts = { lsp_format = "fallback" },
 	format_on_save = function()
-		if not vim.g.autoformat then return end
-		return { timeout_ms = 500, lsp_fallback = true }
+		if vim.g.autoformat then
+			return { timeout_ms = 500 }
+		end
 	end,
 })

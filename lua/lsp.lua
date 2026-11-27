@@ -59,28 +59,26 @@ vim.pack.add({
 	{ src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
 })
 
+local servers = {
+	"bashls",
+	"jsonls",
+	"lua_ls",
+	"marksman",
+	"pyright",
+	"rust_analyzer",
+	"terraformls",
+	"tinymist",
+	"ts_ls",
+	"yamlls",
+}
+
 require("mason").setup()
-require("mason-lspconfig").setup()
+require("mason-lspconfig").setup({
+	ensure_installed = servers,
+	automatic_enable = servers,
+})
 require("mason-tool-installer").setup({
-	ensure_installed = {
-		"pyright", -- python lsp
-		"yamlls",
-		"jsonls",
-		-- "terraform-lsp", -- Use this if you want juliosueiras/terraform-lsp (seems there are some issues with it)
-		"terraformls", -- Use this is you want HashiCorp's terraform-ls
-		"bashls",
-		"marksman", -- makrdown lsp
-		"lua_ls",
-		"ts_ls",
-		"rust_analyzer",
-		"tinymist", -- Typst LSP
-		-- Add any other LSP servers you want Mason to manage
-		-- Formatters
-		"prettier",
-		"stylua",
-		-- Linters
-		"ruff", -- Python linter (and formatter)
-	},
+	ensure_installed = { "prettier", "stylua", "ruff", "typstyle" },
 })
 
 -- ═══════════════════════════════════════════════════════════

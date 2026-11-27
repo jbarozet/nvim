@@ -7,13 +7,13 @@ local opts = { noremap = true, silent = true }
 
 vim.keymap.set("n", "<leader>pu", function()
 	vim.pack.update()
-end, { desc = "vimpack update - code action to skip some" })
+end, { desc = "Update Plugins" })
 vim.keymap.set("n", "<leader>pr", function()
 	vim.pack.update(nil, { target = "lockfile", force = true })
-end, { desc = "vimpack to lockfile versions" })
+end, { desc = "Restore Plugin Versions from Lockfile" })
 vim.keymap.set("n", "<leader>pi", function()
 	vim.pack.update(nil, { offline = true })
-end, { desc = "vimpack info" })
+end, { desc = "Show Installed Plugin Versions" })
 
 -- ═══════════════════════════════════════════════════════════
 -- BUFFER NAVIGATION (think browser tabs)
@@ -246,13 +246,13 @@ map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit All" })
 
 -- Format file using conform with LSP fallback
 map("n", "<leader>cf", function()
-	require("conform").format({ lsp_fallback = true })
+	require("conform").format()
 end, { desc = "Format File" })
 
--- Markdown rendering and browser preview
+-- Markdown rendering and shared browser preview
 map("n", "<leader>mr", "<cmd>RenderMarkdown buf_toggle<cr>", { desc = "Toggle Markdown Render" })
-map("n", "<leader>mp", "<cmd>LivePreview start<cr>", { desc = "Start Markdown Preview" })
-map("n", "<leader>mc", "<cmd>LivePreview close<cr>", { desc = "Close Markdown Preview" })
+map("n", "<leader>mp", require("browser_preview").start, { desc = "Start Browser Preview" })
+map("n", "<leader>mc", require("browser_preview").close, { desc = "Close Browser Preview" })
 
 -- ═══════════════════════════════════════════════════════════
 -- DEVELOPMENT TOOLS
@@ -285,7 +285,7 @@ map("n", "<leader>ui", vim.show_pos, { desc = "Inspect Pos" })
 map("n", "<leader>uI", "<cmd>InspectTree<cr>", { desc = "Inspect Tree" })
 
 -- Keyword program (K for help on word under cursor)
-map("n", "<leader>K", "<cmd>norm! K<cr>", { desc = "Keywordprg" })
+map("n", "<leader>K", "<cmd>norm! K<cr>", { desc = "Look Up Word Under Cursor" })
 
 -- ═══════════════════════════════════════════════════════════
 -- TERMINAL INTEGRATION

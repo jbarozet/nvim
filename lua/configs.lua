@@ -44,7 +44,7 @@ opt.winminwidth = 5 -- Minimum window width
 -- File handling
 opt.backup = false -- Don't create backup files
 opt.writebackup = false -- Don't create backup before writing
-opt.swapfile = false -- Don't create swap files
+opt.swapfile = true -- Recover unsaved changes after a crash
 opt.undofile = true -- Persistent undo
 opt.undolevels = 10000
 opt.undodir = vim.fn.expand("~/.vim/undodir") -- Undo directory
@@ -68,8 +68,6 @@ opt.encoding = "UTF-8" -- Set encoding
 
 -- Folding settings
 opt.smoothscroll = true
-opt.foldmethod = "expr"
-opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 opt.foldlevel = 99 -- Start with all folds open
 opt.formatoptions = "jcroqlnt" -- tcqj
 opt.grepformat = "%f:%l:%c:%m"
@@ -134,7 +132,12 @@ vim.filetype.add({
 vim.g.mapleader = " "
 
 -- ═══════════════════════════════════════════════════════════
--- New UI opt-in
+-- Experimental UI (set NVIM_DISABLE_UI2=1 to use the standard UI)
 -- ═══════════════════════════════════════════════════════════
 
-require("vim._core.ui2").enable({})
+if vim.env.NVIM_DISABLE_UI2 ~= "1" then
+	local ok, ui2 = pcall(require, "vim._core.ui2")
+	if ok then
+		ui2.enable({})
+	end
+end

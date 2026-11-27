@@ -12,35 +12,22 @@ vim.diagnostic.config({
 		border = "rounded",
 		source = true,
 	},
-	-- keep signs & virtual text, but tune them as you like
-	-- signs = {
-	-- 	text = {
-	-- 		[sev.ERROR] = " ",
-	-- 		[sev.WARN] = " ",
-	-- 		[sev.INFO] = " ",
-	-- 		[sev.HINT] = "󰌵 ",
-	-- 	},
-	-- },
+	signs = {
+		linehl = {
+			[sev.ERROR] = "DiagnosticErrorLine",
+			[sev.WARN] = "DiagnosticWarnLine",
+			[sev.INFO] = "DiagnosticInfoLine",
+			[sev.HINT] = "DiagnosticHintLine",
+		},
+	},
 	virtual_text = {
-    current_line = true, -- show virtual text only for current line
+		current_line = true,
 		spacing = 4,
 		source = "if_many",
 		prefix = "●",
 	},
-	-- NEW in 0.11 — dim whole line
-	linehl = {
-		[sev.ERROR] = "DiagnosticErrorLine",
-		[sev.WARN] = "DiagnosticWarnLine",
-		[sev.INFO] = "DiagnosticInfoLine",
-		[sev.HINT] = "DiagnosticHintLine",
-	},
 })
 
--- vim.diagnostic.config({ signs = true })
--- vim.diagnostic.config({
--- 	virtual_text = { current_line = true },
--- })
---
 -- diagnostic keymaps
 local diagnostic_goto = function(next, severity)
 	severity = severity and vim.diagnostic.severity[severity] or nil

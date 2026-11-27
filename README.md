@@ -19,8 +19,20 @@ Since Neovim v0.11, vim.lsp.config and vim.lsp.enable allow configuring LSP serv
 
 - nvim-lspconfig — pre-built launch configurations (cmd, filetypes, root detection) for 100+ servers
 - mason.nvim — UI and engine for downloading/installing language tools (servers, formatters, linters, DAPs) into a managed directory
-- mason-lspconfig.nvim — bridges mason with nvim-lspconfig so installed servers are automatically wired up
-- mason-tool-installer.nvim — declarative ensure_installed list so all tools are auto-installed on startup without manual :MasonInstall
+- mason-lspconfig.nvim — installs and enables only the servers listed in `lua/lsp.lua`
+- mason-tool-installer.nvim — installs Prettier, StyLua, Ruff, and Typstyle (for Typst)
+
+Conform formats on save and via `<leader>cf`, falling back to an attached LSP when no external formatter is available. Ruff is used for Python formatting, not lint diagnostics.
+
+## Tree-sitter and first launch
+
+After installing Neovim and letting `vim.pack` fetch the plugins, run `:TSInstallConfig` to install the configured parsers. This requires `tree-sitter` CLI 0.26.1 or newer (`brew install tree-sitter-cli` on macOS), a C compiler, `curl`, and `tar`. Reopen buffers after installation to activate highlighting and folds. Run `:TSUpdate` after updating `nvim-treesitter`.
+
+## Editor behavior
+
+- Neovim checks for external file changes when it regains focus or you leave Terminal mode.
+- Swap files are enabled for crash recovery, separately from persistent undo.
+- Set `NVIM_DISABLE_UI2=1` before launching Neovim to turn off the experimental UI.
 
 ## Markdown
 
@@ -33,26 +45,12 @@ Keymaps:
 
 - `<leader>mr` — toggle in-buffer rendering for the current Markdown buffer
 - `<leader>mp` — start the browser preview for the current file
-- `<leader>mc` — close the browser preview server
+- `<leader>mc` — stop the preview server for the current filetype
 
-The underlying commands are `:RenderMarkdown buf_toggle`, `:LivePreview start`, and `:LivePreview close`. The browser server binds to `127.0.0.1` by default.
+In Markdown buffers, these use `:LivePreview start` and `:LivePreview close`. In Typst (`.typ`) buffers, the same shortcuts use `tinymist preview` and update the preview when you save. Save a new Typst file before starting the preview. Both servers listen on localhost.
 
 ## Git integration
 
-gitsigns — inline, buffer-focused
-
-- Signs in the signcolumn (added/changed/removed lines)
-- Hunk navigation (]h/[h) and hunk actions (stage, reset, preview a hunk)
-- Blame annotations inline
-- Everything operates on the current file's hunks
-
-lazygit
-
-vim-fugitive — full Git workflow (removed because I use lazygit)
-
-- `:Git (or :G)` — interactive staging area (like git add -p but visual)
-- `:Git log`, `:Git blame` (full file, navigable), `:Git diff`
-- `:GBrowse` — open file on GitHub
-- `:Git push/pull/fetch/rebase` — run any git command with output in a buffer
-- Conflict resolution with 3-way diff (`:Gdiffsplit`)
-- Operates on the whole repository
+- Gitsigns shows added, changed, and removed lines in the signcolumn. Use `:Gitsigns preview_hunk` or `:Gitsigns blame_line` for details about the current line.
+- `<leader>cg` opens LazyGit (requires the `lazygit` executable).
+- `<leader>gf` finds tracked Git files, and `<leader>ga` opens the Git branch picker.
