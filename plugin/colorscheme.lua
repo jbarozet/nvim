@@ -3,12 +3,14 @@
 -- ═══════════════════════════════════════════════════════════
 
 vim.pack.add({ { src = "https://github.com/catppuccin/nvim", name = "catppuccin" } })
+-- Match the Herdr desktop app's Graphite terminal background.
+local background = "#17191D"
 require("catppuccin").setup({
 	color_overrides = {
 		mocha = {
-			base = "#151515",
-			mantle = "#101010",
-			crust = "#0B0B0B",
+			base = background,
+			mantle = background,
+			crust = background,
 		},
 	},
 })

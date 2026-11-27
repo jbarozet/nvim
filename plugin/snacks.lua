@@ -35,7 +35,7 @@ require("snacks").setup({
 		sources = {
 			files = { hidden = true },
 			explorer = {
-				layout = { layout = { position = "right", width = 30, min_width = 30 } },
+				layout = { layout = { position = "right", width = 30, min_width = 30, border = "rounded" } },
 				win = {
 					input = {
 						keys = {
