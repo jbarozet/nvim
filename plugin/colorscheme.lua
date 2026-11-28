@@ -3,17 +3,7 @@
 -- ═══════════════════════════════════════════════════════════
 
 vim.pack.add({ { src = "https://github.com/catppuccin/nvim", name = "catppuccin" } })
--- Match the Herdr desktop app's Graphite terminal background.
-local background = "#17191D"
-require("catppuccin").setup({
-	color_overrides = {
-		mocha = {
-			base = background,
-			mantle = background,
-			crust = background,
-		},
-	},
-})
+require("catppuccin").setup({})
 vim.cmd.colorscheme("catppuccin-mocha")
 
 -- Custom diagnostic line highlights must be set after the colorscheme
