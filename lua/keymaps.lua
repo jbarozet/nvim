@@ -135,10 +135,10 @@ map("n", "<leader>e", function()
 	Snacks.explorer()
 end, { desc = "Toggle Explorer" })
 
--- Files picker
+-- Buffers picker
 map("n", "<leader> ", function()
-	Snacks.picker.files()
-end, { desc = "Find Files" })
+	Snacks.picker.buffers()
+end, { desc = "Find buffers" })
 
 -- Files picker
 map("n", "<leader>ff", function()
