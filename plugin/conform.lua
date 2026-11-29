@@ -9,6 +9,11 @@ vim.pack.add({
 })
 
 require("conform").setup({
+	formatters = {
+		typstyle = {
+			prepend_args = { "--line-width", "100" },
+		},
+	},
 	formatters_by_ft = {
 		javascript = { "prettier" },
 		typescript = { "prettier" },
