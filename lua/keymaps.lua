@@ -253,6 +253,7 @@ end, { desc = "Format File" })
 map("n", "<leader>mr", "<cmd>RenderMarkdown buf_toggle<cr>", { desc = "Toggle Markdown Render" })
 map("n", "<leader>mp", require("browser_preview").start, { desc = "Start Browser Preview" })
 map("n", "<leader>mc", require("browser_preview").close, { desc = "Close Browser Preview" })
+map("n", "<leader>ms", require("typst_preview").open_in_skim, { desc = "Preview Typst in Skim" })
 
 -- ═══════════════════════════════════════════════════════════
 -- DEVELOPMENT TOOLS

@@ -49,6 +49,8 @@ Keymaps:
 
 In Markdown buffers, these use `:LivePreview start` and `:LivePreview close`. In Typst (`.typ`) buffers, the same shortcuts use `tinymist preview` and update the preview when you save. Save a new Typst file before starting the preview. Both servers listen on localhost.
 
+On macOS, `<leader>ms` runs `typst watch` in a terminal split and opens the generated PDF in Skim. The PDF is written next to the saved Typst file and rebuilt when you save. Close the terminal buffer with `:bdelete!` to stop watching.
+
 ## Git integration
 
 - Gitsigns shows added, changed, and removed lines in the signcolumn. Use `:Gitsigns preview_hunk` or `:Gitsigns blame_line` for details about the current line.
